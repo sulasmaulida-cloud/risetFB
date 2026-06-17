@@ -1,0 +1,21 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Temporary / Lock files
+.~lock.*
+*.tmp
+*.log
+.DS_Store
+
+# Local environments / sensitive files
+.env
+.venv/
+env/
+venv/
+ENV/
+
+# Debug and Scraping dumps
+fb_ads_library_test.png
+page_source.html

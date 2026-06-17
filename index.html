@@ -1,0 +1,1653 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Product Opportunity Radar - Indonesia Market</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-color: #0b0d13;
+            --card-bg: rgba(20, 24, 38, 0.65);
+            --card-border: rgba(255, 255, 255, 0.07);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent-violet: #8b5cf6;
+            --accent-cyan: #06b6d4;
+            --accent-pink: #ec4899;
+            --accent-gold: #f59e0b;
+            --success: #10b981;
+            --danger: #ef4444;
+            --font-display: 'Outfit', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(139, 92, 246, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 80% 80%, rgba(6, 182, 212, 0.08) 0%, transparent 40%);
+            background-attachment: fixed;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        header {
+            position: relative;
+            padding: 2.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            z-index: 10;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .logo-icon {
+            font-size: 2.2rem;
+            background: linear-gradient(135deg, var(--accent-violet), var(--accent-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 2px 8px rgba(139, 92, 246, 0.3));
+        }
+
+        .logo-text h1 {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(to right, #ffffff, #cbd5e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo-text p {
+            font-size: 0.75rem;
+            color: var(--accent-cyan);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .meta-info {
+            text-align: right;
+        }
+
+        .meta-info span {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .meta-info strong {
+            color: var(--accent-cyan);
+        }
+
+        main {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(8px);
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(139, 92, 246, 0.25);
+            box-shadow: 0 8px 30px rgba(139, 92, 246, 0.08);
+        }
+
+        .stat-info h3 {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-secondary);
+            margin-bottom: 0.4rem;
+        }
+
+        .stat-value {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(to right, #ffffff, #e2e8f0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-icon-wrapper {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .stat-blue { background: rgba(6, 182, 212, 0.1); color: var(--accent-cyan); }
+        .stat-violet { background: rgba(139, 92, 246, 0.1); color: var(--accent-violet); }
+        .stat-pink { background: rgba(236, 72, 153, 0.1); color: var(--accent-pink); }
+        .stat-gold { background: rgba(245, 158, 11, 0.1); color: var(--accent-gold); }
+
+        /* Filter Area */
+        .filter-panel {
+            background: rgba(15, 18, 30, 0.85);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .filter-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding-bottom: 1rem;
+        }
+
+        .filter-title {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .filter-title i {
+            color: var(--accent-violet);
+        }
+
+        .btn-reset {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: var(--text-primary);
+            padding: 0.4rem 1rem;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: var(--transition);
+        }
+
+        .btn-reset:hover {
+            background: rgba(239, 68, 68, 0.1);
+            border-color: rgba(239, 68, 68, 0.3);
+            color: var(--danger);
+        }
+
+        .filter-inputs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .input-group label {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .search-wrapper {
+            position: relative;
+        }
+
+        .search-wrapper i {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+        }
+
+        .filter-control {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            color: var(--text-primary);
+            padding: 0.8rem 1rem;
+            font-size: 0.9rem;
+            font-family: var(--font-body);
+            transition: var(--transition);
+            outline: none;
+        }
+
+        .filter-control:focus {
+            border-color: var(--accent-violet);
+            box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.15);
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .search-wrapper .filter-control {
+            padding-left: 2.3rem;
+        }
+
+        /* Slider Control */
+        .slider-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .slider-value {
+            font-family: var(--font-display);
+            font-weight: 700;
+            color: var(--accent-cyan);
+            font-size: 1.1rem;
+            min-width: 2.2rem;
+            text-align: center;
+            background: rgba(6, 182, 212, 0.1);
+            padding: 0.2rem 0.5rem;
+            border-radius: 6px;
+        }
+
+        .range-slider {
+            flex-grow: 1;
+            accent-color: var(--accent-cyan);
+            height: 6px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        /* Extra Filters Bar */
+        .filter-extra-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .checkbox-group input {
+            accent-color: var(--accent-violet);
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .checkbox-group span {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .checkbox-group:hover span {
+            color: var(--text-primary);
+        }
+
+        /* Active Filters Counter */
+        .results-info-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding: 0 0.5rem;
+        }
+
+        .results-count {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+        }
+
+        .results-count strong {
+            color: var(--text-primary);
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+        }
+
+        .sort-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .sort-wrapper span {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1.8rem;
+            margin-bottom: 3rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 1.8rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            backdrop-filter: blur(8px);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, transparent);
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(139, 92, 246, 0.25);
+            box-shadow: 0 15px 35px rgba(139, 92, 246, 0.12);
+        }
+
+        .card:hover::before {
+            background: linear-gradient(90deg, var(--accent-violet), var(--accent-cyan));
+        }
+
+        .card-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 0.8rem;
+        }
+
+        .badges-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.6rem;
+            border-radius: 6px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .badge-cat {
+            background: rgba(139, 92, 246, 0.15);
+            color: #a78bfa;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+        }
+
+        .badge-niche {
+            background: rgba(6, 182, 212, 0.15);
+            color: #22d3ee;
+            border: 1px solid rgba(6, 182, 212, 0.2);
+        }
+
+        .score-indicator {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 1.15rem;
+            flex-shrink: 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .score-high {
+            background: rgba(16, 185, 129, 0.12);
+            color: var(--success);
+            border: 2px solid var(--success);
+        }
+
+        .score-med {
+            background: rgba(6, 182, 212, 0.12);
+            color: var(--accent-cyan);
+            border: 2px solid var(--accent-cyan);
+        }
+
+        .score-low {
+            background: rgba(245, 158, 11, 0.12);
+            color: var(--accent-gold);
+            border: 2px solid var(--accent-gold);
+        }
+
+        .brand-section {
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+        }
+
+        .brand-name {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .brand-name i {
+            color: var(--accent-violet);
+        }
+
+        .ad-date {
+            font-size: 0.75rem;
+            color: #64748b;
+        }
+
+        .product-title {
+            font-family: var(--font-display);
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            height: 3.2rem;
+        }
+
+        .ad-copy-preview {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            height: 3.8rem;
+            background: rgba(255, 255, 255, 0.015);
+            padding: 0.5rem;
+            border-radius: 8px;
+            border-left: 2px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .bottom-details {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 1rem;
+            margin-top: auto;
+        }
+
+        .price-tag {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .price-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            color: #64748b;
+            font-weight: 600;
+        }
+
+        .price-value {
+            font-family: var(--font-display);
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--accent-gold);
+        }
+
+        .price-free {
+            color: var(--success);
+        }
+
+        .funnel-tag {
+            text-align: right;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+        }
+
+        .funnel-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            color: #64748b;
+            font-weight: 600;
+        }
+
+        .funnel-value {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--accent-cyan);
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .card-actions {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.6rem;
+            margin-top: 0.3rem;
+        }
+
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.7rem 1.2rem;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 100%;
+            border: none;
+            outline: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-violet), rgba(139, 92, 246, 0.8));
+            color: var(--text-primary);
+            box-shadow: 0 4px 15px rgba(139, 92, 246, 0.2);
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #9d76fa, var(--accent-violet));
+            box-shadow: 0 6px 20px rgba(139, 92, 246, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: var(--text-primary);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.09);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        /* Empty State */
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 5rem 2rem;
+            background: var(--card-bg);
+            border: 1px dashed var(--card-border);
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.2rem;
+        }
+
+        .empty-icon {
+            font-size: 3.5rem;
+            color: var(--text-secondary);
+            background: rgba(255, 255, 255, 0.03);
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .empty-state h3 {
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            color: var(--text-primary);
+        }
+
+        .empty-state p {
+            color: var(--text-secondary);
+            max-width: 400px;
+            font-size: 0.9rem;
+        }
+
+        /* Pagination & Load More */
+        .load-more-container {
+            display: flex;
+            justify-content: center;
+            margin-top: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .btn-load-more {
+            padding: 0.9rem 2rem;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .btn-load-more:hover {
+            background: var(--accent-violet);
+            border-color: var(--accent-violet);
+            box-shadow: 0 4px 15px rgba(139, 92, 246, 0.25);
+            transform: translateY(-2px);
+        }
+
+        /* Modal Details */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(3, 4, 7, 0.85);
+            backdrop-filter: blur(12px);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            padding: 2rem;
+        }
+
+        .modal.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal-content {
+            background: #11131e;
+            border: 1px solid rgba(139, 92, 246, 0.25);
+            border-radius: 24px;
+            width: 100%;
+            max-width: 900px;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            transform: scale(0.9) translateY(20px);
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .modal.active .modal-content {
+            transform: scale(1) translateY(0);
+        }
+
+        .modal-header {
+            padding: 1.8rem 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            position: sticky;
+            top: 0;
+            background: #11131e;
+            z-index: 5;
+        }
+
+        .modal-title-area {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            max-width: 85%;
+        }
+
+        .modal-brand {
+            font-size: 0.85rem;
+            color: var(--accent-cyan);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .modal-title {
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            line-height: 1.3;
+        }
+
+        .btn-close-modal {
+            background: rgba(255, 255, 255, 0.05);
+            border: none;
+            color: var(--text-secondary);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-close-modal:hover {
+            background: rgba(239, 68, 68, 0.2);
+            color: var(--danger);
+        }
+
+        .modal-body {
+            padding: 2rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .modal-section-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.2rem;
+        }
+
+        .info-block {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 12px;
+            padding: 1rem 1.2rem;
+        }
+
+        .info-block-label {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+
+        .info-block-value {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .info-block-value.highlight {
+            color: var(--accent-gold);
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            font-weight: 800;
+        }
+
+        .modal-section-title {
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-primary);
+            border-left: 3px solid var(--accent-violet);
+            padding-left: 0.6rem;
+        }
+
+        .text-block-content {
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+            padding: 1.2rem;
+            font-size: 0.9rem;
+            color: #cbd5e1;
+            white-space: pre-wrap;
+            line-height: 1.6;
+        }
+
+        /* Detail Scores inside Modal */
+        .score-bar-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+        }
+
+        .score-bar-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 12px;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .score-bar-card .score-title {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .score-bar-card .score-value {
+            font-family: var(--font-display);
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--accent-violet);
+        }
+
+        .score-bar-card .score-meter-bg {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 3px;
+            margin-top: 0.5rem;
+            overflow: hidden;
+        }
+
+        .score-bar-card .score-meter-fill {
+            height: 100%;
+            border-radius: 3px;
+        }
+
+        .score-fill-cyan { background: var(--accent-cyan); }
+        .score-fill-violet { background: var(--accent-violet); }
+        .score-fill-pink { background: var(--accent-pink); }
+        .score-fill-gold { background: var(--accent-gold); }
+
+        .modal-recomm-block {
+            background: rgba(139, 92, 246, 0.06);
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            border-radius: 16px;
+            padding: 1.5rem;
+        }
+
+        .modal-footer {
+            padding: 1.5rem 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            background: #0e101a;
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+            border-bottom-left-radius: 24px;
+            border-bottom-right-radius: 24px;
+            position: sticky;
+            bottom: 0;
+            z-index: 5;
+        }
+
+        .modal-footer .btn {
+            width: auto;
+            min-width: 180px;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 1.5rem;
+                text-align: center;
+            }
+            .meta-info {
+                text-align: center;
+            }
+            .filter-inputs-grid {
+                grid-template-columns: 1fr;
+            }
+            .filter-extra-bar {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            .modal-footer {
+                flex-direction: column;
+            }
+            .modal-footer .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <i class="fa-solid fa-compass-drafting logo-icon"></i>
+            <div class="logo-text">
+                <h1>Opportunity Radar</h1>
+                <p>Digital Product Research • Indonesia</p>
+            </div>
+        </div>
+        <div class="meta-info">
+            <span>Riset Terakhir: <strong>17 Juni 2026</strong></span>
+        </div>
+    </header>
+
+    <main>
+        <!-- Stats Row -->
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-info">
+                    <h3>Total Iklan Diriset</h3>
+                    <div class="stat-value" id="stat-total-ads">0</div>
+                </div>
+                <div class="stat-icon-wrapper stat-blue">
+                    <i class="fa-solid fa-chart-simple"></i>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-info">
+                    <h3>Sangat Potensial (17+)</h3>
+                    <div class="stat-value" id="stat-high-opp">0</div>
+                </div>
+                <div class="stat-icon-wrapper stat-violet">
+                    <i class="fa-solid fa-bolt"></i>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-info">
+                    <h3>Rata-rata Skor</h3>
+                    <div class="stat-value" id="stat-avg-score">0</div>
+                </div>
+                <div class="stat-icon-wrapper stat-pink">
+                    <i class="fa-solid fa-star"></i>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-info">
+                    <h3>Niche Terpopuler</h3>
+                    <div class="stat-value" id="stat-top-niche" style="font-size: 1.15rem; font-weight: 800; padding-top: 0.5rem; text-overflow: ellipsis; white-space: nowrap; overflow: hidden; max-width: 180px;">Loading...</div>
+                </div>
+                <div class="stat-icon-wrapper stat-gold">
+                    <i class="fa-solid fa-fire"></i>
+                </div>
+            </div>
+        </section>
+
+        <!-- Filters Section -->
+        <section class="filter-panel">
+            <div class="filter-header">
+                <div class="filter-title">
+                    <i class="fa-solid fa-sliders"></i>
+                    <h2>Filter & Analisis Data Iklan</h2>
+                </div>
+                <button class="btn-reset" onclick="resetFilters()">
+                    <i class="fa-solid fa-rotate-left"></i>
+                    Reset Filter
+                </button>
+            </div>
+
+            <div class="filter-inputs-grid">
+                <!-- Search bar -->
+                <div class="input-group" style="grid-column: span 2;">
+                    <label for="search-input">Cari Iklan / Brand / Copy</label>
+                    <div class="search-wrapper">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="search-input" class="filter-control" placeholder="Ketik kata kunci pencarian..." oninput="filterData()">
+                    </div>
+                </div>
+
+                <!-- Category Dropdown -->
+                <div class="input-group">
+                    <label for="filter-category">Kategori Batch</label>
+                    <select id="filter-category" class="filter-control" onchange="filterData()">
+                        <option value="all">Semua Kategori</option>
+                        <option value="Batch 1: Kursus Online / Kelas Digital">Batch 1: Kursus Online</option>
+                        <option value="Batch 2: Ebook / Panduan PDF">Batch 2: Ebook / PDF</option>
+                        <option value="Batch 3: Template Digital">Batch 3: Template Digital</option>
+                        <option value="Batch 4: Platform & Funnel Providers">Batch 4: Platform & Funnel Providers</option>
+                    </select>
+                </div>
+
+                <!-- Niche Dropdown -->
+                <div class="input-group">
+                    <label for="filter-niche">Niche / Ceruk Pasar</label>
+                    <select id="filter-niche" class="filter-control" onchange="filterData()">
+                        <option value="all">Semua Niche</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="filter-inputs-grid">
+                <!-- Funnel Dropdown -->
+                <div class="input-group">
+                    <label for="filter-funnel">Struktur Funnel</label>
+                    <select id="filter-funnel" class="filter-control" onchange="filterData()">
+                        <option value="all">Semua Funnel</option>
+                    </select>
+                </div>
+
+                <!-- Feasibility Dropdown -->
+                <div class="input-group">
+                    <label for="filter-feasibility">Peluang Duplikasi</label>
+                    <select id="filter-feasibility" class="filter-control" onchange="filterData()">
+                        <option value="all">Semua Peluang</option>
+                        <option value="Sangat potensial">Sangat Potensial</option>
+                        <option value="Potensial">Potensial</option>
+                        <option value="Perlu validasi tambahan">Perlu Validasi Tambahan</option>
+                        <option value="Lemah">Peluang Lemah</option>
+                    </select>
+                </div>
+
+                <!-- Minimum Score Slider -->
+                <div class="input-group" style="grid-column: span 2;">
+                    <label for="filter-min-score">Minimum Total Skor (4 - 20)</label>
+                    <div class="slider-container">
+                        <input type="range" id="filter-min-score" class="range-slider" min="4" max="20" value="4" oninput="updateScoreSliderValue(this.value)">
+                        <div class="slider-value" id="min-score-val">4</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Extra Filters -->
+            <div class="filter-extra-bar">
+                <label class="checkbox-group">
+                    <input type="checkbox" id="check-has-price" onchange="filterData()">
+                    <span>Hanya Tampilkan Harga Terlihat</span>
+                </label>
+                
+                <label class="checkbox-group">
+                    <input type="checkbox" id="check-has-bonus" onchange="filterData()">
+                    <span>Memiliki Bonus Penawaran</span>
+                </label>
+
+                <label class="checkbox-group">
+                    <input type="checkbox" id="check-has-guarantee" onchange="filterData()">
+                    <span>Memiliki Garansi Risk-Reversal</span>
+                </label>
+
+                <label class="checkbox-group">
+                    <input type="checkbox" id="check-recurring-ads" onchange="filterData()">
+                    <span>Iklan Terindikasi Berulang (Demand Tinggi)</span>
+                </label>
+            </div>
+        </section>
+
+        <!-- Results Info Bar -->
+        <div class="results-info-bar">
+            <div class="results-count">
+                Menampilkan <strong id="current-count">0</strong> dari <strong id="total-count">0</strong> data iklan produk digital
+            </div>
+            
+            <div class="sort-wrapper">
+                <span>Urutkan:</span>
+                <select id="sort-control" class="filter-control" style="width: auto; padding: 0.5rem 2.2rem 0.5rem 1rem;" onchange="filterData()">
+                    <option value="score_desc">Skor Total Tertinggi</option>
+                    <option value="score_asc">Skor Total Terendah</option>
+                    <option value="brand_asc">Brand (A-Z)</option>
+                    <option value="date_desc">Tanggal Mulai (Terbaru)</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Cards Grid Container -->
+        <section class="cards-grid" id="cards-container">
+            <!-- Cards will be dynamically rendered here -->
+        </section>
+
+        <!-- Load More Button -->
+        <div class="load-more-container" id="load-more-btn-wrapper" style="display: none;">
+            <button class="btn-load-more" onclick="loadMoreCards()">
+                <i class="fa-solid fa-angles-down"></i>
+                Tampilkan Lebih Banyak
+            </button>
+        </div>
+    </main>
+
+    <!-- Details Modal -->
+    <div class="modal" id="details-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title-area">
+                    <div class="modal-brand" id="modal-brand-name">Brand Name</div>
+                    <h2 class="modal-title" id="modal-product-title">Nama Produk Digital</h2>
+                </div>
+                <button class="btn-close-modal" onclick="closeModal()">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            
+            <div class="modal-body">
+                <!-- Top metadata blocks -->
+                <div class="modal-section-grid">
+                    <div class="info-block">
+                        <div class="info-block-label">Harga Terlihat</div>
+                        <div class="info-block-value highlight" id="modal-price">Rp 99.000</div>
+                    </div>
+                    <div class="info-block">
+                        <div class="info-block-label">Struktur Funnel</div>
+                        <div class="info-block-value" id="modal-funnel-type" style="color: var(--accent-cyan);">Landing Page > Checkout</div>
+                    </div>
+                    <div class="info-block">
+                        <div class="info-block-label">Format Produk</div>
+                        <div class="info-block-value" id="modal-product-format">Ebook PDF</div>
+                    </div>
+                    <div class="info-block">
+                        <div class="info-block-label">Peluang Duplikasi</div>
+                        <div class="info-block-value" id="modal-feasibility-badge" style="color: var(--success);">Sangat Potensial</div>
+                    </div>
+                </div>
+
+                <!-- Multi-Dimension Scores -->
+                <div>
+                    <h3 class="modal-section-title"><i class="fa-solid fa-circle-nodes"></i> Rincian Skor Peluang (Total: <span id="modal-total-score">18</span>)</h3>
+                    <div class="score-bar-grid">
+                        <div class="score-bar-card">
+                            <div class="score-title">Demand (Pasar)</div>
+                            <div class="score-value" id="modal-score-demand">0</div>
+                            <div class="score-meter-bg">
+                                <div class="score-meter-fill score-fill-cyan" id="meter-demand" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                        <div class="score-bar-card">
+                            <div class="score-title">Offer (Penawaran)</div>
+                            <div class="score-value" id="modal-score-offer">0</div>
+                            <div class="score-meter-bg">
+                                <div class="score-meter-fill score-fill-violet" id="meter-offer" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                        <div class="score-bar-card">
+                            <div class="score-title">Funnel (Alur)</div>
+                            <div class="score-value" id="modal-score-funnel">0</div>
+                            <div class="score-meter-bg">
+                                <div class="score-meter-fill score-fill-pink" id="meter-funnel" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                        <div class="score-bar-card">
+                            <div class="score-title">Duplikasi (Kemudahan)</div>
+                            <div class="score-value" id="modal-score-dup">0</div>
+                            <div class="score-meter-bg">
+                                <div class="score-meter-fill score-fill-gold" id="meter-dup" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hooks & Funnel Summary -->
+                <div class="modal-section-grid">
+                    <div class="info-block" style="grid-column: span 1;">
+                        <div class="info-block-label">Target Market</div>
+                        <div class="info-block-value" id="modal-target-market" style="font-weight: normal; font-size: 0.85rem;">Pemula</div>
+                    </div>
+                    <div class="info-block" style="grid-column: span 1;">
+                        <div class="info-block-label">Detail Alur Funnel</div>
+                        <div class="info-block-value" id="modal-funnel-desc" style="font-weight: normal; font-size: 0.85rem;">Detail</div>
+                    </div>
+                </div>
+
+                <!-- Pain point vs Promise -->
+                <div class="modal-section-grid">
+                    <div class="info-block" style="grid-column: span 1;">
+                        <div class="info-block-label" style="color: var(--danger);"><i class="fa-solid fa-heart-crack"></i> Pain Point Pelanggan</div>
+                        <div class="info-block-value" id="modal-pain-point" style="font-weight: normal; font-size: 0.85rem; padding-top: 0.2rem;">Rasa takut</div>
+                    </div>
+                    <div class="info-block" style="grid-column: span 1;">
+                        <div class="info-block-label" style="color: var(--success);"><i class="fa-solid fa-trophy"></i> Janji / Promise Benefit</div>
+                        <div class="info-block-value" id="modal-promise" style="font-weight: normal; font-size: 0.85rem; padding-top: 0.2rem;">Lancar</div>
+                    </div>
+                </div>
+
+                <!-- Copywriting Block -->
+                <div>
+                    <h3 class="modal-section-title"><i class="fa-solid fa-align-left"></i> Naskah Iklan Utama (Copywriting)</h3>
+                    <div class="text-block-content" id="modal-copywriting">Naskah</div>
+                </div>
+
+                <!-- Bonuses & Guarantees -->
+                <div class="modal-section-grid">
+                    <div class="info-block">
+                        <div class="info-block-label" style="color: var(--accent-gold);"><i class="fa-solid fa-gift"></i> Bonus Yang Diberikan</div>
+                        <div class="info-block-value" id="modal-bonus-details" style="font-weight: normal; font-size: 0.85rem; padding-top: 0.2rem;">Bonus</div>
+                    </div>
+                    <div class="info-block">
+                        <div class="info-block-label" style="color: var(--accent-cyan);"><i class="fa-solid fa-shield-halved"></i> Garansi Risk-Reversal</div>
+                        <div class="info-block-value" id="modal-guarantee-details" style="font-weight: normal; font-size: 0.85rem; padding-top: 0.2rem;">Garansi</div>
+                    </div>
+                </div>
+
+                <!-- Strategic Recommendation -->
+                <div class="modal-recomm-block">
+                    <h3 class="modal-section-title" style="border-left-color: var(--accent-pink);"><i class="fa-solid fa-lightbulb"></i> Rekomendasi Duplikasi Etis & Positioning</h3>
+                    <p id="modal-recommendation" style="font-size: 0.9rem; line-height: 1.6; color: #e2e8f0; padding-top: 0.3rem;">Rekomendasi</p>
+                </div>
+            </div>
+            
+            <div class="modal-footer">
+                <a href="#" target="_blank" id="modal-btn-ad-link" class="btn btn-secondary">
+                    <i class="fa-brands fa-facebook"></i>
+                    Lihat Iklan Asli
+                </a>
+                <a href="#" target="_blank" id="modal-btn-landing-page" class="btn btn-primary">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    Buka Landing Page
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script Block -->
+    <script>
+        let allData = [];
+        let filteredData = [];
+        let limit = 15;
+        let offset = 0;
+
+        // Load JSON data
+        document.addEventListener("DOMContentLoaded", () => {
+            fetch("dashboard_data.json")
+                .then(response => response.json())
+                .then(data => {
+                    allData = data;
+                    document.getElementById("total-count").innerText = allData.length;
+                    
+                    // Setup filters
+                    populateFilterOptions();
+                    calculateStats();
+                    filterData();
+                })
+                .catch(error => {
+                    console.error("Error loading dashboard data:", error);
+                    alert("Gagal memuat dashboard_data.json. Pastikan file tersebut ada di direktori yang sama.");
+                });
+        });
+
+        // Compute top-level stats
+        function calculateStats() {
+            document.getElementById("stat-total-ads").innerText = allData.length;
+            
+            const highOpp = allData.filter(ad => ad.skor_total >= 16).length;
+            document.getElementById("stat-high-opp").innerText = highOpp;
+            
+            const totalScoreSum = allData.reduce((sum, ad) => sum + ad.skor_total, 0);
+            const avgScore = (totalScoreSum / allData.length).toFixed(1);
+            document.getElementById("stat-avg-score").innerText = `${avgScore} / 20`;
+            
+            // Find most popular niche
+            const niches = allData.map(ad => ad.niche);
+            const nicheCounts = {};
+            let topNiche = "Umum";
+            let maxCount = 0;
+            
+            niches.forEach(n => {
+                nicheCounts[n] = (nicheCounts[n] || 0) + 1;
+                if (nicheCounts[n] > maxCount) {
+                    maxCount = nicheCounts[n];
+                    topNiche = n;
+                }
+            });
+            document.getElementById("stat-top-niche").innerText = topNiche;
+            document.getElementById("stat-top-niche").title = topNiche;
+        }
+
+        // Dynamically populate Niche and Funnel selector choices
+        function populateFilterOptions() {
+            const niches = new Set();
+            const funnels = new Set();
+            
+            allData.forEach(ad => {
+                if (ad.niche) niches.add(ad.niche);
+                if (ad.jenis_funnel) funnels.add(ad.jenis_funnel);
+            });
+            
+            const nicheSelect = document.getElementById("filter-niche");
+            Array.from(niches).sort().forEach(n => {
+                const opt = document.createElement("option");
+                opt.value = n;
+                opt.innerText = n;
+                nicheSelect.appendChild(opt);
+            });
+
+            const funnelSelect = document.getElementById("filter-funnel");
+            Array.from(funnels).sort().forEach(f => {
+                const opt = document.createElement("option");
+                opt.value = f;
+                opt.innerText = f;
+                funnelSelect.appendChild(opt);
+            });
+        }
+
+        // Sync Range Slider UI Value
+        function updateScoreSliderValue(val) {
+            document.getElementById("min-score-val").innerText = val;
+            filterData();
+        }
+
+        // Reset all active filters
+        function resetFilters() {
+            document.getElementById("search-input").value = "";
+            document.getElementById("filter-category").value = "all";
+            document.getElementById("filter-niche").value = "all";
+            document.getElementById("filter-funnel").value = "all";
+            document.getElementById("filter-feasibility").value = "all";
+            document.getElementById("filter-min-score").value = 4;
+            document.getElementById("min-score-val").innerText = 4;
+            
+            document.getElementById("check-has-price").checked = false;
+            document.getElementById("check-has-bonus").checked = false;
+            document.getElementById("check-has-guarantee").checked = false;
+            document.getElementById("check-recurring-ads").checked = false;
+            
+            document.getElementById("sort-control").value = "score_desc";
+            
+            filterData();
+        }
+
+        // Apply active filters to raw dataset
+        function filterData() {
+            const searchQuery = document.getElementById("search-input").value.toLowerCase().trim();
+            const category = document.getElementById("filter-category").value;
+            const niche = document.getElementById("filter-niche").value;
+            const funnel = document.getElementById("filter-funnel").value;
+            const feasibility = document.getElementById("filter-feasibility").value;
+            const minScore = parseInt(document.getElementById("filter-min-score").value);
+            
+            const hasPrice = document.getElementById("check-has-price").checked;
+            const hasBonus = document.getElementById("check-has-bonus").checked;
+            const hasGuarantee = document.getElementById("check-has-guarantee").checked;
+            const isRecurring = document.getElementById("check-recurring-ads").checked;
+            
+            filteredData = allData.filter(ad => {
+                // Search query matching
+                if (searchQuery) {
+                    const matchBrand = ad.nama_brand.toLowerCase().includes(searchQuery);
+                    const matchProduct = ad.nama_produk.toLowerCase().includes(searchQuery);
+                    const matchCopy = ad.copy_utama.toLowerCase().includes(searchQuery);
+                    const matchNiche = ad.niche.toLowerCase().includes(searchQuery);
+                    if (!matchBrand && !matchProduct && !matchCopy && !matchNiche) return false;
+                }
+                
+                // Dropdowns
+                if (category !== "all" && ad.batch_kategori !== category) return false;
+                if (niche !== "all" && ad.niche !== niche) return false;
+                if (funnel !== "all" && ad.jenis_funnel !== funnel) return false;
+                if (feasibility !== "all" && ad.peluang_duplikasi !== feasibility) return false;
+                
+                // Numeric score
+                if (ad.skor_total < minScore) return false;
+                
+                // Checkboxes
+                if (hasPrice && ad.harga_terlihat === "tidak terlihat") return false;
+                if (hasBonus && (ad.bonus === "tidak terlihat" || ad.bonus === "")) return false;
+                if (hasGuarantee && (ad.garansi === "tidak terlihat" || ad.garansi === "")) return false;
+                if (isRecurring && ad.indikasi_iklan_berulang !== "ya") return false;
+                
+                return true;
+            });
+            
+            // Sort results
+            const sortMethod = document.getElementById("sort-control").value;
+            if (sortMethod === "score_desc") {
+                filteredData.sort((a, b) => b.skor_total - a.skor_total);
+            } else if (sortMethod === "score_asc") {
+                filteredData.sort((a, b) => a.skor_total - b.skor_total);
+            } else if (sortMethod === "brand_asc") {
+                filteredData.sort((a, b) => a.nama_brand.localeCompare(b.nama_brand));
+            } else if (sortMethod === "date_desc") {
+                filteredData.sort((a, b) => {
+                    const cleanDate = d => {
+                        if (!d || d === "tidak terlihat") return new Date(2020, 0, 1);
+                        return new Date(d);
+                    };
+                    return cleanDate(b.tanggal_mulai_iklan) - cleanDate(a.tanggal_mulai_iklan);
+                });
+            }
+            
+            // Render Cards
+            document.getElementById("current-count").innerText = filteredData.length;
+            offset = 0;
+            renderCards(true);
+        }
+
+        // Print Card Elements in Grid
+        function renderCards(clearPrevious = false) {
+            const container = document.getElementById("cards-container");
+            if (clearPrevious) {
+                container.innerHTML = "";
+            }
+            
+            const paginatedData = filteredData.slice(offset, offset + limit);
+            
+            if (filteredData.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-icon"><i class="fa-solid fa-face-sad-tear"></i></div>
+                        <h3>Data Tidak Ditemukan</h3>
+                        <p>Tidak ada produk digital yang cocok dengan filter yang Anda pasang. Silakan tekan reset filter atau kurangi filter Anda.</p>
+                    </div>
+                `;
+                document.getElementById("load-more-btn-wrapper").style.display = "none";
+                return;
+            }
+            
+            paginatedData.forEach(ad => {
+                const card = document.createElement("div");
+                card.className = "card";
+                
+                // Color code total opportunity score
+                let scoreClass = "score-low";
+                if (ad.skor_total >= 16) {
+                    scoreClass = "score-high";
+                } else if (ad.skor_total >= 12) {
+                    scoreClass = "score-med";
+                }
+                
+                // Format category badges
+                const batchBadge = ad.batch_kategori.includes("Batch 1") ? "Kursus" : "Ebook/PDF";
+                
+                // Pricing badge highlight
+                const isFree = ad.harga_terlihat.toLowerCase().includes("gratis") || ad.harga_terlihat.toLowerCase().includes("rp 0");
+                const priceClass = isFree ? "price-value price-free" : "price-value";
+                
+                card.innerHTML = `
+                    <div class="card-header-row">
+                        <div class="badges-wrapper">
+                            <span class="badge badge-cat">${batchBadge}</span>
+                            <span class="badge badge-niche">${ad.niche}</span>
+                        </div>
+                        <div class="score-indicator ${scoreClass}" title="Total Skor Peluang">${ad.skor_total}</div>
+                    </div>
+                    
+                    <div class="brand-section">
+                        <span class="brand-name">
+                            <i class="fa-solid fa-circle-check"></i>
+                            ${ad.nama_brand}
+                        </span>
+                        <span class="ad-date">Iklan Berjalan: ${ad.tanggal_mulai_iklan}</span>
+                    </div>
+                    
+                    <h3 class="product-title" title="${ad.nama_produk}">${ad.nama_produk}</h3>
+                    
+                    <p class="ad-copy-preview">${ad.copy_utama}</p>
+                    
+                    <div class="bottom-details">
+                        <div class="price-tag">
+                            <span class="price-label">Harga</span>
+                            <span class="${priceClass}">${ad.harga_terlihat}</span>
+                        </div>
+                        <div class="funnel-tag">
+                            <span class="funnel-label">Struktur Funnel</span>
+                            <span class="funnel-value">
+                                <i class="fa-solid fa-filter"></i>
+                                ${ad.jenis_funnel}
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div class="card-actions">
+                        <button class="btn btn-primary" onclick="openDetailsModal(${ad.id})">
+                            <i class="fa-solid fa-magnifying-glass-chart"></i>
+                            Analisis Funnel
+                        </button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+            
+            // Check if there is more data to load
+            offset += limit;
+            const loadMoreWrapper = document.getElementById("load-more-btn-wrapper");
+            if (offset < filteredData.length) {
+                loadMoreWrapper.style.display = "flex";
+            } else {
+                loadMoreWrapper.style.display = "none";
+            }
+        }
+
+        // Pagination Trigger
+        function loadMoreCards() {
+            renderCards(false);
+        }
+
+        // Open details modal
+        function openDetailsModal(id) {
+            const ad = allData.find(item => item.id === id);
+            if (!ad) return;
+            
+            document.getElementById("modal-brand-name").innerText = ad.nama_brand;
+            document.getElementById("modal-product-title").innerText = ad.nama_produk;
+            document.getElementById("modal-price").innerText = ad.harga_terlihat;
+            document.getElementById("modal-funnel-type").innerText = ad.jenis_funnel;
+            document.getElementById("modal-product-format").innerText = ad.format_produk;
+            document.getElementById("modal-target-market").innerText = ad.target_market;
+            document.getElementById("modal-funnel-desc").innerText = ad.catatan_funnel;
+            document.getElementById("modal-pain-point").innerText = ad.pain_point;
+            document.getElementById("modal-promise").innerText = ad.promise_benefit;
+            document.getElementById("modal-copywriting").innerText = ad.copy_utama;
+            document.getElementById("modal-total-score").innerText = ad.skor_total;
+            document.getElementById("modal-recommendation").innerText = ad.catatan_rekomendasi;
+            
+            // Set bonuses & guarantee details
+            document.getElementById("modal-bonus-details").innerText = ad.bonus === "tidak terlihat" ? "Tidak ada bonus terdeteksi" : ad.bonus;
+            document.getElementById("modal-guarantee-details").innerText = ad.garansi === "tidak terlihat" ? "Tidak ada garansi terdeteksi" : ad.garansi;
+            
+            // Set links
+            const adLinkBtn = document.getElementById("modal-btn-ad-link");
+            if (ad.link_iklan && ad.link_iklan !== "tidak terlihat") {
+                adLinkBtn.style.display = "flex";
+                adLinkBtn.href = ad.link_iklan;
+            } else {
+                adLinkBtn.style.display = "none";
+            }
+
+            const lpLinkBtn = document.getElementById("modal-btn-landing-page");
+            if (ad.link_landing_page && ad.link_landing_page !== "tidak terlihat") {
+                lpLinkBtn.style.display = "flex";
+                lpLinkBtn.href = ad.link_landing_page;
+            } else {
+                lpLinkBtn.style.display = "none";
+            }
+            
+            // Setup scores & meters
+            document.getElementById("modal-score-demand").innerText = ad.skor_demand;
+            document.getElementById("meter-demand").style.width = `${(ad.skor_demand / 5) * 100}%`;
+            
+            document.getElementById("modal-score-offer").innerText = ad.skor_offer;
+            document.getElementById("meter-offer").style.width = `${(ad.skor_offer / 5) * 100}%`;
+            
+            document.getElementById("modal-score-funnel").innerText = ad.skor_funnel;
+            document.getElementById("meter-funnel").style.width = `${(ad.skor_funnel / 5) * 100}%`;
+            
+            document.getElementById("modal-score-dup").innerText = ad.skor_duplikasi;
+            document.getElementById("meter-dup").style.width = `${(ad.skor_duplikasi / 5) * 100}%`;
+            
+            // Feasibility badge color
+            const badge = document.getElementById("modal-feasibility-badge");
+            badge.innerText = ad.peluang_duplikasi;
+            if (ad.peluang_duplikasi === "Sangat potensial") {
+                badge.style.color = "var(--success)";
+            } else if (ad.peluang_duplikasi === "Potensial") {
+                badge.style.color = "var(--accent-cyan)";
+            } else {
+                badge.style.color = "var(--accent-gold)";
+            }
+            
+            // Open modal
+            document.getElementById("details-modal").classList.add("active");
+            document.body.style.overflow = "hidden"; // Prevent background scroll
+        }
+
+        // Close details modal
+        function closeModal() {
+            document.getElementById("details-modal").classList.remove("active");
+            document.body.style.overflow = "auto";
+        }
+
+        // Close modal clicking outside the card
+        window.onclick = function(event) {
+            const modal = document.getElementById("details-modal");
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>
