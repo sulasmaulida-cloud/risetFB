@@ -1065,6 +1065,7 @@
                         <option value="Batch 2: Ebook / Panduan PDF">Batch 2: Ebook / PDF</option>
                         <option value="Batch 3: Template Digital">Batch 3: Template Digital</option>
                         <option value="Batch 4: Platform & Funnel Providers">Batch 4: Platform & Funnel Providers</option>
+                        <option value="Batch 5: Speech Delay & Tumbuh Kembang">Batch 5: Speech Delay & Tumbuh Kembang</option>
                     </select>
                 </div>
 
@@ -1501,7 +1502,16 @@
                 }
                 
                 // Format category badges
-                const batchBadge = ad.batch_kategori.includes("Batch 1") ? "Kursus" : "Ebook/PDF";
+                let batchBadge = "Ebook/PDF";
+                if (ad.batch_kategori.includes("Batch 1")) {
+                    batchBadge = "Kursus";
+                } else if (ad.batch_kategori.includes("Batch 3")) {
+                    batchBadge = "Template";
+                } else if (ad.batch_kategori.includes("Batch 4")) {
+                    batchBadge = "Platform";
+                } else if (ad.batch_kategori.includes("Batch 5")) {
+                    batchBadge = "Speech Delay";
+                }
                 
                 // Pricing badge highlight
                 const isFree = ad.harga_terlihat.toLowerCase().includes("gratis") || ad.harga_terlihat.toLowerCase().includes("rp 0");

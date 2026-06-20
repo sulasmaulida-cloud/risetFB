@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Speech Delay Ads Radar - Indonesia Market</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-color: #090b11;
+            --card-bg: rgba(18, 22, 35, 0.7);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent-teal: #14b8a6;
+            --accent-purple: #a855f7;
+            --accent-pink: #f43f5e;
+            --accent-amber: #f59e0b;
+            --accent-blue: #3b82f6;
+            --success: #10b981;
+            --font-display: 'Outfit', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 5% 15%, rgba(20, 184, 166, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 85% 85%, rgba(168, 85, 247, 0.08) 0%, transparent 45%);
+            background-attachment: fixed;
+        }
+
+        header {
+            position: relative;
+            padding: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(12px);
+            z-index: 10;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .logo-icon {
+            font-size: 2.2rem;
+            background: linear-gradient(135deg, var(--accent-teal), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 2px 8px rgba(20, 184, 166, 0.3));
+        }
+
+        .logo-text h1 {
+            font-family: var(--font-display);
+            font-size: 1.6rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(to right, #ffffff, #cbd5e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo-text p {
+            font-size: 0.75rem;
+            color: var(--accent-teal);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .meta-info span {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .meta-info strong {
+            color: var(--accent-teal);
+        }
+
+        main {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Stats Section */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(8px);
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(20, 184, 166, 0.25);
+            box-shadow: 0 8px 30px rgba(20, 184, 166, 0.08);
+        }
+
+        .stat-info h3 {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-secondary);
+            margin-bottom: 0.4rem;
+        }
+
+        .stat-value {
+            font-family: var(--font-display);
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(to right, #ffffff, #e2e8f0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-icon-wrapper {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+        }
+
+        .stat-teal { background: rgba(20, 184, 166, 0.1); color: var(--accent-teal); }
+        .stat-purple { background: rgba(168, 85, 247, 0.1); color: var(--accent-purple); }
+        .stat-pink { background: rgba(244, 63, 94, 0.1); color: var(--accent-pink); }
+        .stat-amber { background: rgba(245, 158, 11, 0.1); color: var(--accent-amber); }
+
+        /* Dashboard Analysis Panels */
+        .analysis-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .analysis-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 1.8rem;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(8px);
+        }
+
+        .analysis-card h2 {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding-bottom: 0.8rem;
+        }
+
+        .analysis-card h2 i {
+            color: var(--accent-teal);
+        }
+
+        .chart-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .chart-row {
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+
+        .chart-label-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: var(--text-primary);
+        }
+
+        .chart-count {
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .chart-bar-bg {
+            height: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .chart-bar-fill {
+            height: 100%;
+            border-radius: 4px;
+            background: linear-gradient(to right, var(--accent-teal), var(--accent-purple));
+        }
+
+        /* Filter Panel */
+        .filter-panel {
+            background: rgba(13, 16, 27, 0.9);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 1.8rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .filter-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding-bottom: 0.8rem;
+        }
+
+        .filter-header h2 {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .filter-header h2 i {
+            color: var(--accent-teal);
+        }
+
+        .btn-reset {
+            background: rgba(244, 63, 94, 0.1);
+            color: var(--accent-pink);
+            border: 1px solid rgba(244, 63, 94, 0.2);
+            padding: 0.4rem 1rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-reset:hover {
+            background: var(--accent-pink);
+            color: white;
+            box-shadow: 0 0 15px rgba(244, 63, 94, 0.4);
+        }
+
+        .filter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.2rem;
+        }
+
+        .filter-grid input[type="text"] {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            padding: 0.75rem 1rem;
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            outline: none;
+            transition: var(--transition);
+            width: 100%;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .filter-group label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-secondary);
+        }
+
+        .filter-control {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            padding: 0.75rem 1rem;
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            outline: none;
+            transition: var(--transition);
+            width: 100%;
+        }
+
+        .filter-control:focus {
+            border-color: var(--accent-teal);
+            background: rgba(20, 184, 166, 0.04);
+            box-shadow: 0 0 10px rgba(20, 184, 166, 0.1);
+        }
+
+        select.filter-control {
+            cursor: pointer;
+        }
+
+        select.filter-control option {
+            background-color: #0e111a;
+            color: var(--text-primary);
+        }
+
+        /* Results Controls */
+        .results-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .results-count {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+        }
+
+        .results-count strong {
+            color: var(--accent-teal);
+        }
+
+        /* Card Layout */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(8px);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            transition: var(--transition);
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(to right, var(--accent-teal), var(--accent-purple));
+            opacity: 0.7;
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(20, 184, 166, 0.25);
+            box-shadow: 0 12px 40px rgba(20, 184, 166, 0.08);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .badges-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+        }
+
+        .badge {
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 0.25rem 0.6rem;
+            border-radius: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .badge-cat {
+            background: rgba(168, 85, 247, 0.15);
+            color: #d8b4fe;
+            border: 1px solid rgba(168, 85, 247, 0.2);
+        }
+
+        .badge-angle {
+            background: rgba(20, 184, 166, 0.15);
+            color: #99f6e4;
+            border: 1px solid rgba(20, 184, 166, 0.2);
+        }
+
+        .badge-cta {
+            background: rgba(59, 130, 246, 0.15);
+            color: #93c5fd;
+            border: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        .brand-section {
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .brand-name {
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            color: var(--text-primary);
+        }
+
+        .brand-name i {
+            color: var(--accent-teal);
+            font-size: 0.9rem;
+        }
+
+        .ad-date {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        .ad-copy-preview {
+            font-size: 0.88rem;
+            color: #cbd5e1;
+            margin-bottom: 1.5rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 4;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: normal;
+            flex-grow: 1;
+            line-height: 1.5;
+        }
+
+        .card-details {
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 1rem;
+            margin-bottom: 1.2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            font-size: 0.8rem;
+        }
+
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .detail-label {
+            color: var(--text-secondary);
+        }
+
+        .detail-val {
+            color: var(--text-primary);
+            font-weight: 500;
+            text-align: right;
+            max-width: 60%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .card-actions {
+            margin-top: auto;
+        }
+
+        .btn-view-details {
+            background: linear-gradient(135deg, rgba(20, 184, 166, 0.1), rgba(168, 85, 247, 0.1));
+            border: 1px solid rgba(20, 184, 166, 0.2);
+            color: var(--accent-teal);
+            width: 100%;
+            padding: 0.7rem;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.88rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            transition: var(--transition);
+        }
+
+        .btn-view-details:hover {
+            background: linear-gradient(135deg, var(--accent-teal), var(--accent-purple));
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 4px 15px rgba(20, 184, 166, 0.25);
+        }
+
+        /* Load More Section */
+        .load-more-container {
+            display: flex;
+            justify-content: center;
+            margin-top: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .btn-load-more {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: var(--text-primary);
+            padding: 0.8rem 2rem;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-weight: 550;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-load-more:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+        }
+
+        /* Empty State */
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 4rem 2rem;
+            background: var(--card-bg);
+            border: 1px dashed rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+        }
+
+        .empty-icon {
+            font-size: 3rem;
+            color: var(--accent-pink);
+            margin-bottom: 1rem;
+        }
+
+        .empty-state h3 {
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .empty-state p {
+            color: var(--text-secondary);
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        /* Modal styling */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(5, 6, 10, 0.85);
+            backdrop-filter: blur(8px);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: #0e111a;
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            animation: modalFadeIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        @keyframes modalFadeIn {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-header {
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            background: #0e111a;
+            z-index: 5;
+        }
+
+        .modal-title {
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            font-weight: 750;
+        }
+
+        .close-btn {
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .close-btn:hover {
+            color: var(--accent-pink);
+        }
+
+        .modal-body {
+            padding: 2rem;
+        }
+
+        .modal-section {
+            margin-bottom: 2rem;
+        }
+
+        .modal-section-title {
+            font-family: var(--font-display);
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--accent-teal);
+            margin-bottom: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .modal-meta-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-meta-box {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 1rem;
+        }
+
+        .meta-box-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-secondary);
+            margin-bottom: 0.3rem;
+        }
+
+        .meta-box-val {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .modal-copy-box {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 1.5rem;
+            white-space: pre-wrap;
+            font-size: 0.92rem;
+            line-height: 1.6;
+            color: #e2e8f0;
+            border-left: 3px solid var(--accent-purple);
+        }
+
+        .modal-tag-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .modal-tag {
+            background: rgba(20, 184, 166, 0.1);
+            color: #99f6e4;
+            border: 1px solid rgba(20, 184, 166, 0.15);
+            padding: 0.4rem 0.8rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .btn-link-out {
+            flex: 1;
+            padding: 0.8rem;
+            border-radius: 12px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .btn-link-out-primary {
+            background: linear-gradient(135deg, var(--accent-teal), var(--accent-purple));
+            color: white;
+            border: none;
+        }
+
+        .btn-link-out-primary:hover {
+            box-shadow: 0 4px 15px rgba(20, 184, 166, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .btn-link-out-sec {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: var(--text-primary);
+        }
+
+        .btn-link-out-sec:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-2px);
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+            .meta-info {
+                text-align: center;
+            }
+            .filter-grid {
+                grid-template-columns: 1fr;
+            }
+            .analysis-section {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <div class="logo-icon"><i class="fa-solid fa-brain"></i></div>
+            <div class="logo-text">
+                <h1>Speech Delay Ads Radar</h1>
+                <p>Indonesian Market Intelligence</p>
+            </div>
+        </div>
+        <div class="meta-info">
+            <span>Riset Khusus: <strong>Speech Delay & Terlambat Bicara Anak</strong></span>
+        </div>
+    </header>
+
+    <main>
+        <!-- Stats Row -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-info">
+                    <h3>Total Iklan Dianalisis</h3>
+                    <div class="stat-value" id="stat-total-ads">0</div>
+                </div>
+                <div class="stat-icon-wrapper stat-teal">
+                    <i class="fa-solid fa-rectangle-ad"></i>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-info">
+                    <h3>Suplemen & Vitamin</h3>
+                    <div class="stat-value" id="stat-vit-ads">0</div>
+                </div>
+                <div class="stat-icon-wrapper stat-purple">
+                    <i class="fa-solid fa-bottle-droplet"></i>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-info">
+                    <h3>Buku & Flashcard</h3>
+                    <div class="stat-value" id="stat-book-ads">0</div>
+                </div>
+                <div class="stat-icon-wrapper stat-pink">
+                    <i class="fa-solid fa-book-open"></i>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-info">
+                    <h3>CTA WhatsApp</h3>
+                    <div class="stat-value" id="stat-wa-cta">0</div>
+                </div>
+                <div class="stat-icon-wrapper stat-amber">
+                    <i class="fa-brands fa-whatsapp"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Analysis Dashboard -->
+        <div class="analysis-section">
+            <!-- Product Category Distribution -->
+            <div class="analysis-card">
+                <h2><i class="fa-solid fa-chart-pie"></i> Distribusi Kategori Produk</h2>
+                <div class="chart-list" id="category-chart">
+                    <!-- Dynamic Bars -->
+                </div>
+            </div>
+            
+            <!-- Marketing Angle Distribution -->
+            <div class="analysis-card">
+                <h2><i class="fa-solid fa-compass"></i> Marketing Angle & Hook Terbesar</h2>
+                <div class="chart-list" id="angle-chart">
+                    <!-- Dynamic Bars -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Filter Panel -->
+        <div class="filter-panel">
+            <div class="filter-header">
+                <h2><i class="fa-solid fa-sliders"></i> Filter Data Riset</h2>
+                <button class="btn-reset" onclick="resetFilters()">Reset Filter</button>
+            </div>
+            <div class="filter-grid">
+                <div class="filter-group">
+                    <label for="search-input">Cari Kata Kunci/Brand</label>
+                    <input type="text" id="search-input" placeholder="Cari brand, copy, dll..." oninput="filterData()">
+                </div>
+                
+                <div class="filter-group">
+                    <label for="filter-category">Kategori Produk</label>
+                    <select id="filter-category" class="filter-control" onchange="filterData()">
+                        <option value="">Semua Kategori</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="filter-angle">Marketing Angle</label>
+                    <select id="filter-angle" class="filter-control" onchange="filterData()">
+                        <option value="">Semua Angle</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="filter-cta">Tujuan CTA</label>
+                    <select id="filter-cta" class="filter-control" onchange="filterData()">
+                        <option value="">Semua Tujuan</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Header -->
+        <div class="results-info">
+            <div class="results-count">
+                Menampilkan <strong id="displayed-count">0</strong> dari <strong id="total-count">0</strong> iklan active
+            </div>
+        </div>
+
+        <!-- Ads Grid -->
+        <div class="cards-grid" id="cards-container">
+            <!-- Dynamic Cards -->
+        </div>
+
+        <!-- Load More -->
+        <div class="load-more-container" id="load-more-btn-wrapper">
+            <button class="btn-load-more" onclick="loadMoreCards()">Muat Lebih Banyak Iklan</button>
+        </div>
+    </main>
+
+    <!-- Details Modal -->
+    <div id="details-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="modal-brand-title">Brand Name</h2>
+                <span class="close-btn" onclick="closeModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <!-- Meta data -->
+                <div class="modal-meta-grid">
+                    <div class="modal-meta-box">
+                        <div class="meta-box-label">Tanggal Mulai Iklan</div>
+                        <div class="meta-box-val" id="modal-date">10 Jun 2026</div>
+                    </div>
+                    <div class="modal-meta-box">
+                        <div class="meta-box-label">Platform Iklan</div>
+                        <div class="meta-box-val" id="modal-platforms">Facebook, Instagram</div>
+                    </div>
+                    <div class="modal-meta-box">
+                        <div class="meta-box-label">Kategori Produk</div>
+                        <div class="meta-box-val" id="modal-category">Suplemen & Vitamin</div>
+                    </div>
+                </div>
+
+                <!-- Ad Copy -->
+                <div class="modal-section">
+                    <div class="modal-section-title"><i class="fa-solid fa-quote-left"></i> Naskah Iklan (Ad Copy)</div>
+                    <div class="modal-copy-box" id="modal-copy">
+                        Ad copy content goes here...
+                    </div>
+                </div>
+
+                <!-- Marketing Details -->
+                <div class="modal-section">
+                    <div class="modal-section-title"><i class="fa-solid fa-bullseye"></i> Pain Point & Formula Iklan</div>
+                    <div style="display: flex; flex-direction: column; gap: 0.8rem;">
+                        <div>
+                            <strong style="color: var(--accent-pink); font-size: 0.85rem; display: block; margin-bottom: 0.2rem; text-transform: uppercase;">Sudut Pandang Cemas (Pain Point):</strong>
+                            <p id="modal-pain-point" style="font-size: 0.95rem; color: #cbd5e1;"></p>
+                        </div>
+                        <div>
+                            <strong style="color: var(--accent-teal); font-size: 0.85rem; display: block; margin-bottom: 0.2rem; text-transform: uppercase;">Benefit / Janji Produk (Promise):</strong>
+                            <p id="modal-promise" style="font-size: 0.95rem; color: #cbd5e1;"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Marketing Angle -->
+                <div class="modal-section">
+                    <div class="modal-section-title"><i class="fa-solid fa-compass"></i> Marketing Angle</div>
+                    <div class="modal-tag-group" id="modal-angle-tags">
+                        <span class="modal-tag">Anxiety</span>
+                    </div>
+                </div>
+
+                <!-- Call to Action -->
+                <div class="modal-section">
+                    <div class="modal-section-title"><i class="fa-solid fa-hand-pointer"></i> Call to Action (CTA)</div>
+                    <div class="modal-meta-grid">
+                        <div class="modal-meta-box">
+                            <div class="meta-box-label">Teks Button CTA</div>
+                            <div class="meta-box-val" id="modal-cta-text">Kirim Pesan</div>
+                        </div>
+                        <div class="modal-meta-box">
+                            <div class="meta-box-label">Tujuan CTA</div>
+                            <div class="meta-box-val" id="modal-cta-dest">WhatsApp</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Actions -->
+                <div class="modal-actions">
+                    <a id="modal-lp-link" class="btn-link-out btn-link-out-primary" target="_blank" href="#">
+                        <i class="fa-solid fa-up-right-from-square"></i> Kunjungi Link CTA
+                    </a>
+                    <a id="modal-fb-link" class="btn-link-out btn-link-out-sec" target="_blank" href="#">
+                        <i class="fa-brands fa-facebook"></i> Lihat di FB Ads Library
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let adsData = [];
+        let filteredData = [];
+        let offset = 0;
+        const limit = 9;
+
+        // Fetch data
+        document.addEventListener("DOMContentLoaded", () => {
+            fetch("processed_speech_delay_ads.json")
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error("Failed to load processed_speech_delay_ads.json");
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    adsData = data;
+                    filteredData = [...adsData];
+                    
+                    // Initialize Dashboard
+                    calculateStats();
+                    populateFilterOptions();
+                    renderCharts();
+                    filterData();
+                })
+                .catch(error => {
+                    console.error("Error loading JSON:", error);
+                    // Fallback to show an alert or placeholder
+                    document.getElementById("cards-container").innerHTML = `
+                        <div class="empty-state">
+                            <div class="empty-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                            <h3>Gagal Memuat Data</h3>
+                            <p>Pastikan file <code>processed_speech_delay_ads.json</code> sudah digenerate dari script scraper.</p>
+                        </div>
+                    `;
+                });
+        });
+
+        function calculateStats() {
+            document.getElementById("stat-total-ads").innerText = adsData.length;
+            
+            const vitCount = adsData.filter(ad => ad.kategori_produk === "Suplemen & Vitamin").length;
+            document.getElementById("stat-vit-ads").innerText = vitCount;
+            
+            const bookCount = adsData.filter(ad => ad.kategori_produk === "Buku & Flashcard").length;
+            document.getElementById("stat-book-ads").innerText = bookCount;
+            
+            const waCount = adsData.filter(ad => ad.cta_destination === "WhatsApp").length;
+            document.getElementById("stat-wa-cta").innerText = waCount;
+        }
+
+        function populateFilterOptions() {
+            const categories = new Set();
+            const angles = new Set();
+            const ctas = new Set();
+            
+            adsData.forEach(ad => {
+                if (ad.kategori_produk) categories.add(ad.kategori_produk);
+                if (ad.marketing_angle) angles.add(ad.marketing_angle);
+                if (ad.cta_destination) ctas.add(ad.cta_destination);
+            });
+            
+            const fillSelect = (id, items) => {
+                const select = document.getElementById(id);
+                Array.from(items).sort().forEach(item => {
+                    const opt = document.createElement("option");
+                    opt.value = item;
+                    opt.textContent = item;
+                    select.appendChild(opt);
+                });
+            };
+            
+            fillSelect("filter-category", categories);
+            fillSelect("filter-angle", angles);
+            fillSelect("filter-cta", ctas);
+        }
+
+        function renderCharts() {
+            // 1. Categories
+            const categories = {};
+            // 2. Angles
+            const angles = {};
+            
+            adsData.forEach(ad => {
+                categories[ad.kategori_produk] = (categories[ad.kategori_produk] || 0) + 1;
+                angles[ad.marketing_angle] = (angles[ad.marketing_angle] || 0) + 1;
+            });
+            
+            const createChartHTML = (dataObj) => {
+                const sorted = Object.entries(dataObj).sort((a,b) => b[1] - a[1]);
+                const total = adsData.length || 1;
+                
+                return sorted.map(([label, val]) => {
+                    const pct = (val / total * 100).toFixed(1);
+                    return `
+                        <div class="chart-row">
+                            <div class="chart-label-row">
+                                <span>${label}</span>
+                                <span class="chart-count">${val} iklan (${pct}%)</span>
+                            </div>
+                            <div class="chart-bar-bg">
+                                <div class="chart-bar-fill" style="width: ${pct}%"></div>
+                            </div>
+                        </div>
+                    `;
+                }).join("");
+            };
+            
+            document.getElementById("category-chart").innerHTML = createChartHTML(categories);
+            document.getElementById("angle-chart").innerHTML = createChartHTML(angles);
+        }
+
+        function resetFilters() {
+            document.getElementById("search-input").value = "";
+            document.getElementById("filter-category").value = "";
+            document.getElementById("filter-angle").value = "";
+            document.getElementById("filter-cta").value = "";
+            filterData();
+        }
+
+        function filterData() {
+            const search = document.getElementById("search-input").value.toLowerCase();
+            const category = document.getElementById("filter-category").value;
+            const angle = document.getElementById("filter-angle").value;
+            const cta = document.getElementById("filter-cta").value;
+            
+            filteredData = adsData.filter(ad => {
+                const matchSearch = !search || 
+                    (ad.brand_name && ad.brand_name.toLowerCase().includes(search)) ||
+                    (ad.copy_utama && ad.copy_utama.toLowerCase().includes(search)) ||
+                    (ad.keyword_pencarian && ad.keyword_pencarian.toLowerCase().includes(search));
+                    
+                const matchCat = !category || ad.kategori_produk === category;
+                const matchAngle = !angle || ad.marketing_angle === angle;
+                const matchCTA = !cta || ad.cta_destination === cta;
+                
+                return matchSearch && matchCat && matchAngle && matchCTA;
+            });
+            
+            document.getElementById("total-count").innerText = adsData.length;
+            document.getElementById("displayed-count").innerText = filteredData.length;
+            
+            offset = 0;
+            renderCards(true);
+        }
+
+        function renderCards(clearPrevious = false) {
+            const container = document.getElementById("cards-container");
+            if (clearPrevious) {
+                container.innerHTML = "";
+            }
+            
+            const paginated = filteredData.slice(offset, offset + limit);
+            
+            if (filteredData.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-icon"><i class="fa-solid fa-face-frown"></i></div>
+                        <h3>Tidak Ada Iklan</h3>
+                        <p>Tidak ada iklan active yang sesuai dengan kriteria filter Anda.</p>
+                    </div>
+                `;
+                document.getElementById("load-more-btn-wrapper").style.display = "none";
+                return;
+            }
+            
+            paginated.forEach(ad => {
+                const card = document.createElement("div");
+                card.className = "card";
+                
+                card.innerHTML = `
+                    <div class="card-header-row">
+                        <div class="badges-wrapper">
+                            <span class="badge badge-cat">${ad.kategori_produk}</span>
+                            <span class="badge badge-angle">${ad.marketing_angle}</span>
+                        </div>
+                    </div>
+                    
+                    <div class="brand-section">
+                        <span class="brand-name">
+                            <i class="fa-solid fa-circle-check"></i>
+                            ${ad.brand_name}
+                        </span>
+                        <span class="ad-date">Running sejak: ${ad.tanggal_mulai_iklan}</span>
+                    </div>
+                    
+                    <p class="ad-copy-preview">${ad.copy_utama}</p>
+                    
+                    <div class="card-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Platform:</span>
+                            <span class="detail-val">${ad.platform_iklan}</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Tujuan CTA:</span>
+                            <span class="detail-val" style="color: var(--accent-amber); font-weight:600;">${ad.cta_destination}</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Keyword:</span>
+                            <span class="detail-val">${ad.keyword_pencarian}</span>
+                        </div>
+                    </div>
+                    
+                    <div class="card-actions">
+                        <button class="btn-view-details" onclick="openDetailsModal(${ad.id})">
+                            <i class="fa-solid fa-chart-line"></i>
+                            Analisis Copy & Funnel
+                        </button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+            
+            offset += limit;
+            const loadMoreWrapper = document.getElementById("load-more-btn-wrapper");
+            if (offset < filteredData.length) {
+                loadMoreWrapper.style.display = "flex";
+            } else {
+                loadMoreWrapper.style.display = "none";
+            }
+        }
+
+        function loadMoreCards() {
+            renderCards(false);
+        }
+
+        function openDetailsModal(id) {
+            const ad = adsData.find(a => a.id === id);
+            if (!ad) return;
+            
+            document.getElementById("modal-brand-title").innerText = ad.brand_name;
+            document.getElementById("modal-date").innerText = ad.tanggal_mulai_iklan;
+            document.getElementById("modal-platforms").innerText = ad.platform_iklan;
+            document.getElementById("modal-category").innerText = ad.kategori_produk;
+            document.getElementById("modal-copy").innerText = ad.copy_utama;
+            document.getElementById("modal-pain-point").innerText = ad.pain_point || "Tidak terdeteksi secara spesifik.";
+            document.getElementById("modal-promise").innerText = ad.promise_benefit || "Membantu mengatasi masalah speech delay.";
+            
+            // Render angle tags
+            const tagsContainer = document.getElementById("modal-angle-tags");
+            tagsContainer.innerHTML = "";
+            const angles = ad.marketing_angle.split(", ");
+            angles.forEach(ang => {
+                const span = document.createElement("span");
+                span.className = "modal-tag";
+                span.innerText = ang;
+                tagsContainer.appendChild(span);
+            });
+            
+            document.getElementById("modal-cta-text").innerText = ad.cta_text || "Learn More";
+            document.getElementById("modal-cta-dest").innerText = ad.cta_destination;
+            
+            const lpLink = document.getElementById("modal-lp-link");
+            if (ad.cta_link && ad.cta_link !== "tidak terlihat") {
+                lpLink.href = ad.cta_link;
+                lpLink.style.display = "flex";
+            } else {
+                lpLink.style.display = "none";
+            }
+            
+            document.getElementById("modal-fb-link").href = ad.detail_link;
+            
+            document.getElementById("details-modal").style.display = "flex";
+            document.body.style.overflow = "hidden"; // Disable background scrolling
+        }
+
+        function closeModal() {
+            document.getElementById("details-modal").style.display = "none";
+            document.body.style.overflow = "auto"; // Re-enable scrolling
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById("details-modal");
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>

@@ -14,15 +14,17 @@ def main():
     batch2 = load_csv("batch_2_ebook_panduan_pdf.csv")
     batch3 = load_csv("batch_3_template_digital.csv")
     batch4 = load_csv("batch_4_platform_funnels.csv")
+    batch5 = load_csv("batch_5_speech_delay.csv")
     
     print(f"Loaded {len(batch1)} rows from Batch 1.")
     print(f"Loaded {len(batch2)} rows from Batch 2.")
     print(f"Loaded {len(batch3)} rows from Batch 3.")
     print(f"Loaded {len(batch4)} rows from Batch 4.")
+    print(f"Loaded {len(batch5)} rows from Batch 5.")
     
     merged = []
     # Merge and standardize
-    for idx, row in enumerate(batch1 + batch2 + batch3 + batch4):
+    for idx, row in enumerate(batch1 + batch2 + batch3 + batch4 + batch5):
         # Convert numeric fields to actual numbers for easier JS sorting/filtering
         try:
             skor_demand = int(row.get("skor_demand", 0))
